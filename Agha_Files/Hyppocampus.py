@@ -2,7 +2,7 @@ import ollama
 import json
 import datetime
 import os
-from Tools import tool_options,Tool_Selection
+from Agha_Files.Tools import tool_options,Tool_Selection
 
 
 # Chat Summarize Function: This functions gives the whole chat to agha and tells him to summarize the chat in a way that he is explaining to himself then deletes the Chat history.
