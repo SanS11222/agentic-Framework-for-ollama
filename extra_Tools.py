@@ -1,7 +1,7 @@
 import asyncio
 from datetime import datetime
 from tavily import TavilyClient
-from Credentials import TAVILY_API_KEY
+from Credentials_Example import TAVILY_API_KEY
 import requests
 # weather code decoder 
 def weather_code_decoder(weather_code:int):

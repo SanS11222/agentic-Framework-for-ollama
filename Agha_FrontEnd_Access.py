@@ -1,6 +1,6 @@
 import sys
 import requests
-from Credentials import server_url_chat, server_url_EndSession, access_api
+from Credentials_Example import server_url_chat, server_url_EndSession, access_api
 
 SERVER_URL = server_url_chat
 Server_URL_SESSION_END = server_url_EndSession
