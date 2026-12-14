@@ -1,23 +1,68 @@
-# Scribe-Agent-Framework-for-ollama
-Scribe-Agent-Framework is an open-source, edge-optimized agentic AI orchestration framework designed to enable persistent memory and low-latency tool execution on resource-constrained local hardware. By combining a dual-layer JSON memory lifecycle with dynamic input-gated tool routing, Scribe-Agent-Framework eliminates unnecessary model inference loops and context bloat—delivering fast, context-aware AI interactions without relying on cloud infrastructure or heavy vector databases.
-Key Technical Innovations
+# agentic-Framework-for-ollama
 
-  Dynamic Tool Gating (Pre-Inference Optimization): Eliminates double-turn latency and CPU throttling by evaluating user input before passing schema payloads to the model. Tool schemas are only exposed to the LLM when intent keywords are detected, reducing base conversational latency by 50% on edge hardware.
+An open-source, edge-optimised framework for building persistent-memory AI agents on local hardware. It runs a small open-weight language model through Ollama on a modest home server, remembers past conversations, and calls simple tools, all without sending prompts to a cloud AI provider.
 
-   Dual-Layer Memory Lifecycle:
+Personal agents, including a British-butler-style assistant, can be built on top of it by changing the system prompt, tools and memory settings.
 
-  Ephemeral Buffer (Chat_History.json): Handles real-time session tracking with a lightweight payload structure to optimize token bandwidth during active turns.
+**Authorship:** Designed and built independently by Ghazi, starting around September 2026. This repository was created in December 2026.
 
-  Long-Term Context Store (Conversation_Summaries.json): Automatically distills ending sessions into self-referential Markdown summaries, creating persistent multi-day   recall across system restarts.
+## Features
 
-  Edge Hardware Efficiency: Engineered specifically to run seamlessly on consumer-grade local servers (such as dual-core/quad-core laptop hosts) over SSH, maintaining    minimal memory footprint and zero external API dependencies.
+- **Local inference.** Any Ollama model, tuned and tested with a 2B model on a dual-core laptop-class host. With thinking mode disabled, responses stream in roughly 3 seconds.
+- **Two-layer memory.**
+  - Active chat history and structured user facts are kept as JSON during a session.
+  - When a session ends, it is summarised and stored in ChromaDB, then retrieved semantically in later sessions.
+- **Dynamic tool gating.** Tool schemas are only sent to the model when the input suggests a tool is needed, which removes an extra inference turn on ordinary conversation.
+- **Tool registry.** Tools and their JSON schemas live in `Tools.py` and `extra_Tools.py` (local time, weather, long-term memory retrieval), and are easy to extend.
+- **Client/server design.** A FastAPI backend (Uvicorn) runs in Docker next to Ollama and ChromaDB, and a streaming HTTP client connects to it.
 
-Deterministic Guardrails: Implements strict system handling around tool-execution boundaries to prevent hallucinated function calls and model looping during multi-turn games or ambient chat.
+## Architecture
 
-The project Contains 2 scripts:
-1)Hyppocampus.py — The Core Orchestrator
-Serves as the primary execution pipeline and state manager for the framework. It handles the active interactive CLI loop, appends real-time user inputs to the ephemeral context buffer, and applies dynamic pre-inference tool gating to strip schema overhead on standard conversational turns. Additionally, it manages tool output injection, streams model responses to the terminal, and executes the Chat_Summarize() wrap-up logic to persist long-term context upon session termination.
-2)Tools.py — The Tool Suite & Schema Registry
-Acts as the central function repository and schema definition layer for the local agent. It houses the execution logic for system operations—such as retrieving local system timestamps and reading long-term summary logs from disk—and defines the strict JSON schema signatures (time_tool and Past_Memory_Retrieval_Tool) passed to Ollama when tool-calling mode is activated by the orchestrator.
+```
+Client  ->  FastAPI backend (Agha_BackEnd.py)
+                |-- Hyppocampus_Remote.py        orchestrator: chat loop, tool gating, summarising
+                |-- Tools.py / extra_Tools.py    tool logic and schemas
+                |-- UserDB.py                    structured user facts
+                |-- ChromaDB_Memory_Longterm.py  long-term semantic memory
+                |-- Ollama                       local model
+                '-- ChromaDB server              session summaries
+```
+
+| File | Role |
+| --- | --- |
+| `Hyppocampus_Remote.py` | Core orchestrator used by the backend: appends input, gates tools, streams replies, summarises on exit |
+| `Agha_BackEnd.py` | FastAPI app exposing the chat endpoint |
+| `ChromaDB_Memory_Longterm.py` | Stores and retrieves session summaries |
+| `Tools.py`, `extra_Tools.py` | Tool functions and their JSON schemas |
+| `UserDB.py` | Structured facts about the user |
+| `Credentials_Example.py` | Template for your private server settings |
+
+## Setup
+
+1. Install [uv](https://docs.astral.sh/uv/) and run `uv sync`.
+2. Copy `Credentials_Example.py` to `Credentials.py` and fill in your own values. `Credentials.py` is git-ignored and must never be committed.
+3. Pull or create your model in Ollama and run a ChromaDB server.
+4. Start the backend (in Docker, `docker compose up -d --build <backend-service>`).
+
+## Privacy
+
+The language model and memory run entirely on your own hardware. Optional tools that call external services, such as weather or web search, send only those lookup requests to the third-party service.
+
+## Roadmap
+
+- Persist the ChromaDB embedding cache in a Docker volume to remove the first-query delay
+- Configurable timezone for the time tool
+- Wider tool and keyword coverage, including profile updates
+- Tighter persona rules against deferral and invented actions
+- Voice activation with a custom wake word
+- Google Calendar integration and `ntfy` notifications
+
+## Origins
+
+This framework builds on Scribe-Agent-Framework-for-ollama, an earlier project by the same author: input-gated tool routing and a two-layer memory lifecycle designed for low-latency agents on edge hardware.
+
+## License
+
+See the `LICENSE` file.
 
 
