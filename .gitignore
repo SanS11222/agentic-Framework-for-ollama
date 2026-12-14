@@ -1,0 +1,11 @@
+Credentials.py
+Server_File_Update_Script.py
+Hyppocampus.py
+.env
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+piper-sample-generator/
+Chat_History.json
+*.db

@@ -1,0 +1,6 @@
+server_url_chat = "example Chat Url"
+server_url_EndSession =  "example end session url"
+access_api = "example access api "
+server_Home_IP = "example ip"
+server_Username = "Example username"
+server_Password = "Example_User_Password"

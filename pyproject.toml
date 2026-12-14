@@ -1,0 +1,34 @@
+[project]
+name = "agha-ai-scripts"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "SanS11222", email = "ghazia4869@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi[standard]>=0.143.0",
+    "git-filter-repo>=2.47.0",
+    "moonshine-voice>=0.1.6",
+    "numpy>=2.5.4",
+    "ollama>=0.6.3",
+    "openwakeword>=0.4.0",
+    "paramiko>=5.0.0",
+    "piper-tts>=1.8.0",
+    "scp>=0.16.2",
+    "silero-vad>=6.2.3",
+    "sounddevice>=0.5.6",
+    "tavily>=1.1.0",
+    "torch>=2.15.0",
+    "torchaudio>=2.11.1",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+agha-ai-scripts = "agha_ai_scripts:main"
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
