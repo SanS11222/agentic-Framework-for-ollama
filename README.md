@@ -2,9 +2,9 @@
 
 An open-source, edge-optimised framework for building persistent-memory AI agents on local hardware. It runs a small open-weight language model through Ollama on a modest home server, remembers past conversations, and calls simple tools, all without sending prompts to a cloud AI provider.
 
-Personal agents, including a British-butler-style assistant, can be built on top of it by changing the system prompt, tools and memory settings.
+Personal agents can be built on top of it by changing the system prompt, tools and memory settings.
 
-**Authorship:** Designed and built independently by Ghazi, starting around September 2026. This repository was created in December 2026.
+**Authorship:** Designed and built independently by SanS11222, starting around September 2026. This repository was created in December 2026.
 
 ## Features
 
@@ -40,7 +40,7 @@ Client  ->  FastAPI backend (Agha_BackEnd.py)
 ## Setup
 
 1. Install [uv](https://docs.astral.sh/uv/) and run `uv sync`.
-2. Copy `Credentials_Example.py` to `Credentials.py` and fill in your own values. `Credentials.py` is git-ignored and must never be committed.
+2. Add Your own values to Example_Credentials.py
 3. Pull or create your model in Ollama and run a ChromaDB server.
 4. Start the backend (in Docker, `docker compose up -d --build <backend-service>`).
 
@@ -54,15 +54,13 @@ The language model and memory run entirely on your own hardware. Optional tools 
 - Configurable timezone for the time tool
 - Wider tool and keyword coverage, including profile updates
 - Tighter persona rules against deferral and invented actions
-- Voice activation with a custom wake word
-- Google Calendar integration and `ntfy` notifications
 
 ## Origins
 
 This framework builds on Scribe-Agent-Framework-for-ollama, an earlier project by the same author: input-gated tool routing and a two-layer memory lifecycle designed for low-latency agents on edge hardware.
 
-## License
+## Status
 
-See the `LICENSE` file.
+This framework is under active development, so expect rough edges. Known issues are listed in the Roadmap above. If you find a bug, please open an issue on this repository.
 
 
