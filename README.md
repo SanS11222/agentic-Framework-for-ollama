@@ -62,5 +62,5 @@ This framework builds on Scribe-Agent-Framework-for-ollama, an earlier project b
 ## Status
 
 This framework is under active development, so expect rough edges. Known issues are listed in the Roadmap above. If you find a bug, please open an issue on this repository.
-
+**Note:** This framework was originally built for my personal assistant, Agha, so some file and variable names still refer to it. Feel free to rename them to suit your own project.
 
